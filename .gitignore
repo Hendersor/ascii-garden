@@ -22,3 +22,12 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# TypeScript and Python tool caches
+*.tsbuildinfo
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Logs
+*.log
