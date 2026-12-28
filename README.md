@@ -1,18 +1,62 @@
-# Study project template
+# ASCII Garden
 
-Base template for study projects. Each new project is created from this repository.
+A web app that turns flowers and paintings into colored ASCII art.
 
-## What it includes
+> Status: project setup. The gallery, the converter and image uploads are planned next.
 
-- `CLAUDE.md` with the project context placeholders.
-- `.githooks/` with a commit-msg hook that enforces Conventional Commits and clean commit messages.
-- `.github/workflows/ci.yml` with the base pipeline (level 1).
-- `.github/pull_request_template.md`.
+## How it is organized
 
-## After creating a project from this template
+- `frontend/`: the web page, built with React and TypeScript.
+- `backend/`: the API that will turn images into a grid of characters and colors, built with Python.
 
-Activate the local hook in the new clone:
+## Stack
+
+| Part | Tools |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, Vitest, ESLint, Prettier |
+| Backend | Python 3.14, FastAPI, Pillow, NumPy, uv, pytest, Ruff, mypy |
+
+## Requirements
+
+- Node 26 (see `.nvmrc`)
+- [uv](https://docs.astral.sh/uv/), which installs Python 3.14 if it is missing
+
+## Set up a new clone
+
+Activate the hook that checks commit messages:
 
 ```
 git config core.hooksPath .githooks
 ```
+
+## Run it
+
+Use one terminal for each part.
+
+Frontend, at http://localhost:5173:
+
+```
+cd frontend
+npm ci
+npm run dev
+```
+
+Backend, at http://localhost:8000 (interactive docs at `/docs`):
+
+```
+cd backend
+uv sync
+uv run uvicorn ascii_garden.main:app --reload
+```
+
+## Check it
+
+| Check | `frontend/` | `backend/` |
+| --- | --- | --- |
+| Lint | `npm run lint` | `uv run ruff check .` |
+| Format | `npm run format:check` | `uv run ruff format --check .` |
+| Types | included in the build | `uv run mypy` |
+| Tests | `npm test` | `uv run pytest` |
+| Build | `npm run build` | not needed |
+
+To fix the format instead of checking it, use `npm run format` and `uv run ruff format .`.
