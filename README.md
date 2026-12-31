@@ -2,7 +2,7 @@
 
 A web app that turns flowers and paintings into colored ASCII art.
 
-> Status: project setup. The gallery, the converter and image uploads are planned next.
+> Status: the page draws a sample flower in color. Converting real images, the gallery and uploads are planned next.
 
 ## How it is organized
 
