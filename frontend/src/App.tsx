@@ -1,4 +1,5 @@
 import { SAMPLE_FLOWER } from './data/sampleFlower'
+import { AsciiArtView } from './components/AsciiArtView'
 
 function App() {
   return (
@@ -7,13 +8,7 @@ function App() {
       <p className="text-neutral-400">
         Flowers and paintings turned into colored ASCII art.
       </p>
-      <pre
-        role="img"
-        aria-label="ASCII art of a flower"
-        className="text-left font-mono text-lg leading-none"
-      >
-        {SAMPLE_FLOWER}
-      </pre>
+      <AsciiArtView art={SAMPLE_FLOWER} label="ASCII art of a flower" />
     </main>
   )
 }
