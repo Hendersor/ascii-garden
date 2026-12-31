@@ -2,7 +2,7 @@ import type { AsciiArt } from '../types/ascii'
 
 const DEFAULT_COLOR = '#f5f5f5'
 
-const paintArt = (
+export const paintArt = (
   drawing: string,
   colorMap: string,
   palette: Record<string, string>,
@@ -16,5 +16,3 @@ const paintArt = (
     })),
   )
 }
-
-export { paintArt }

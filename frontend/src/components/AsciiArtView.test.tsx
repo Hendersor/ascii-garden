@@ -1,20 +1,21 @@
 import { render, screen } from '@testing-library/react'
+import { drawArt } from '../ascii/drawArt'
 import { AsciiArtView } from './AsciiArtView'
 
-test('draws every cell with its character and color', () => {
-  const art = [
-    [
-      { char: ' ', color: '#ffffff' },
-      { char: '@', color: '#facc15' },
-    ],
-    [{ char: '|', color: '#4ade80' }],
-  ]
+vi.mock('../ascii/drawArt')
 
-  render(<AsciiArtView art={art} label="A tiny flower" />)
+const FLOWER = [[{ char: '@', color: 'yellow' }]]
+const LEAF = [[{ char: '|', color: 'green' }]]
 
-  expect(screen.getByRole('img', { name: 'A tiny flower' }).textContent).toBe(
-    ' @|',
-  )
-  expect(screen.getByText('@').style.color).toBe('rgb(250, 204, 21)')
-  expect(screen.getByText('|').style.color).toBe('rgb(74, 222, 128)')
+test('paints on its canvas, and again only when the art changes', () => {
+  const { rerender } = render(<AsciiArtView art={FLOWER} label="Flower" />)
+  const canvas = screen.getByRole('img', { name: 'Flower' })
+  expect(drawArt).toHaveBeenLastCalledWith(canvas, FLOWER)
+
+  rerender(<AsciiArtView art={FLOWER} label="Same flower" />)
+  expect(drawArt).toHaveBeenCalledTimes(1)
+
+  rerender(<AsciiArtView art={LEAF} label="Leaf" />)
+  expect(drawArt).toHaveBeenCalledTimes(2)
+  expect(drawArt).toHaveBeenLastCalledWith(canvas, LEAF)
 })

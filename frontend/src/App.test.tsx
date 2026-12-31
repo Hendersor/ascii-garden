@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import App from './App'
 
+vi.mock('./ascii/drawArt')
+
 test('shows the name of the app', () => {
   render(<App />)
 
